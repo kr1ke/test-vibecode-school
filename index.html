@@ -183,6 +183,41 @@
             font-weight: 700;
             font-size: 18px;
             display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form input,
+        .form select {
+            padding: 15px 20px;
+            border: 2px solid #374151;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #374151;
+            color: #fff;
+        }
+
+        .form input::placeholder {
+            color: #9ca3af;
+        }
+
+        .form input:focus,
+        .form select:focus {
+            outline: none;
+            border-color: #10B981;
+        }
+
+        .form select option {
+            background: #1f2937;
+            color: #fff;
         }
 
         footer {
@@ -287,7 +322,21 @@
         <div class="container">
             <h2>Готов начать карьеру в IT?</h2>
             <p>Отсутствуют возрастные ограничения. Нужен только ноутбук и желание учиться.</p>
-            <a href="https://21-school.ru" target="_blank" class="btn-secondary">Подать заявку</a>
+            <form class="form" action="https://formspree.io/f/your-form-id" method="POST">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="tel" name="phone" placeholder="Телефон">
+                <select name="profession">
+                    <option value="">Выберите профессию</option>
+                    <option value="backend">Backend-разработчик</option>
+                    <option value="frontend">Frontend-разработчик</option>
+                    <option value="fullstack">Fullstack-разработчик</option>
+                    <option value="devops">DevOps-инженер</option>
+                    <option value="data">Аналитик данных</option>
+                    <option value="qa">Инженер по тестированию</option>
+                </select>
+                <button type="submit" class="btn-secondary">Записаться</button>
+            </form>
         </div>
     </section>
 
